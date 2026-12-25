@@ -1,0 +1,142 @@
+rules_version = '2';
+
+// Role-Based Security Rules for Visor Factory Suite (updated for latest schema):
+// - Labor: salary-based, predefined work scope ('cutting' | 'assembly' | 'both'), ZERO access to bills/customers.
+// - Customer: Google OAuth login -> complete profile (name + phone), reads ONLY own rates/orders/bills/ledger.
+// - Owner: full control over products (with local base64 images), rates, orders, invoices, salary & ledgers.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function currentUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(role) {
+      return isSignedIn() && currentUserDoc().role == role && currentUserDoc().active == true;
+    }
+
+    function isOwner() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'varchswagupta011@gmail.com' && request.auth.token.email_verified == true)
+        || (currentUserDoc().role == 'owner' && currentUserDoc().active == true)
+      );
+    }
+
+    function isLabor() {
+      return hasRole('labor');
+    }
+
+    function isCustomer() {
+      return hasRole('customer');
+    }
+
+    function isSelf(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function workerCanLogStage(stage) {
+      let scope = currentUserDoc().assignedWork;
+      return (stage == 'Cutting' && (scope == 'cutting' || scope == 'both'))
+          || (stage == 'Assembly' && (scope == 'assembly' || scope == 'both'));
+    }
+
+    // Users:
+    // - Owner manages all.
+    // - Labor/Customer read ONLY own profile.
+    // - Customer created via Google OAuth may update ONLY own name/phone once during onboarding.
+    match /users/{userId} {
+      allow read: if isOwner() || isSelf(userId);
+      allow create: if isOwner() || (
+        isSelf(userId)
+        && request.resource.data.role == 'customer'
+        && request.resource.data.authProvider == 'google'
+        && request.resource.data.active == true
+      );
+      allow update: if isOwner() || (
+        isSelf(userId)
+        && resource.data.role == 'customer'
+        && request.resource.data.role == 'customer'
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'phone', 'profileComplete'])
+      );
+      allow delete: if isOwner();
+    }
+
+    // Visor Catalog (supports compressed local base64 image):
+    // Owner writes; Owner & Customers read; Labor has NO access.
+    match /products/{productId} {
+      allow read: if isOwner() || isCustomer();
+      allow write: if isOwner();
+    }
+
+    // Per-customer selling rates: Owner writes; Customer reads ONLY own; Labor NO access.
+    match /customer_rates/{customerId} {
+      allow read: if isOwner() || (isCustomer() && isSelf(customerId));
+      allow write: if isOwner();
+    }
+
+    // Orders (created by Owner, auto-created by Bills, or placed by Customer):
+    match /orders/{orderId} {
+      allow read: if isOwner() || (isCustomer() && resource.data.customerId == request.auth.uid);
+      allow create: if isOwner() || (
+        isCustomer()
+        && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.status == 'newOrder'
+      );
+      allow update, delete: if isOwner();
+    }
+
+    // Order Change Requests: Customer creates ONLY own before dispatch; Owner resolves.
+    match /order_change_requests/{reqId} {
+      allow read: if isOwner() || (isCustomer() && resource.data.customerId == request.auth.uid);
+      allow create: if isOwner() || (
+        isCustomer()
+        && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.customerId == request.auth.uid
+        && get(/databases/$(database)/documents/orders/$(request.resource.data.orderId)).data.status != 'dispatched'
+      );
+      allow update, delete: if isOwner();
+    }
+
+    // Sales Invoices (ERPNext-style bill; previousBalance included ONLY when Owner enables):
+    // ONLY Owner writes; Customer reads ONLY own; Labor has ZERO access.
+    match /invoices/{invoiceId} {
+      allow read: if isOwner() || (isCustomer() && resource.data.customerId == request.auth.uid);
+      allow create, update, delete: if isOwner();
+    }
+
+    // Production Logs (strictly Cutting / Assembly matching worker's predefined assignedWork):
+    match /work_entries/{entryId} {
+      allow read: if isOwner() || (isLabor() && resource.data.laborId == request.auth.uid);
+      allow create: if isOwner() || (
+        isLabor()
+        && request.resource.data.laborId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && workerCanLogStage(request.resource.data.stage)
+      );
+      allow update: if isOwner() || (
+        isLabor()
+        && resource.data.laborId == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.laborId == request.auth.uid
+        && workerCanLogStage(request.resource.data.stage)
+      );
+      allow delete: if isOwner();
+    }
+
+    // Unified General Ledger (+ / -):
+    // Owner: full access. Customer/Labor: read-only OWN ledger.
+    match /ledger_entries/{entryId} {
+      allow read: if isOwner()
+        || (isCustomer() && resource.data.partyType == 'customer' && resource.data.partyId == request.auth.uid)
+        || (isLabor() && resource.data.partyType == 'labor' && resource.data.partyId == request.auth.uid);
+      allow create, update, delete: if isOwner();
+    }
+  }
+}

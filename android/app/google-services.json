@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "403678077703",
+    "project_id": "factory-app-93cf7",
+    "storage_bucket": "factory-app-93cf7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:403678077703:android:4496825d85d58fcbe41ba2",
+        "android_client_info": {
+          "package_name": "com.visorfactory.visor_factory_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "403678077703-6brma6rh96v53tokokcd8kib95mokah0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvu9WjqhM7tJ0Wnxr1MOIY9YufLcqdLoo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "403678077703-6brma6rh96v53tokokcd8kib95mokah0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
