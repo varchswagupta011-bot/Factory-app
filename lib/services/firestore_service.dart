@@ -18,7 +18,7 @@ class FirestoreService {
   FirestoreService._();
   static final FirestoreService instance = FirestoreService._();
 
-  static const String adminEmail = 'varchswagupta011@gmail.com';
+  static const String adminEmail = 'swatantra.gupta001@gmail.com';
   static const String _laborEmailDomain = 'labor.visorfactory.internal';
 
   bool get isReady => Firebase.apps.isNotEmpty;

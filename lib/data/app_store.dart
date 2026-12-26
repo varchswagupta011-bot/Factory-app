@@ -29,7 +29,7 @@ class AppStore extends ChangeNotifier {
     }
   }
 
-  static const String adminEmail = 'varchswagupta011@gmail.com';
+  static const String adminEmail = 'swatantra.gupta001@gmail.com';
   static const String _storageKey = 'visor_factory_store_v5';
 
   bool get isLiveFirebase => FirestoreService.instance.isReady;

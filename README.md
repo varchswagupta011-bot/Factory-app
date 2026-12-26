@@ -2,7 +2,7 @@
 
 Includes all **3 standalone mobile apps** from one shared Flutter codebase, backed by a **free 24/7 Firebase Firestore (`factory-app-93cf7`)** database — no laptop or server needs to stay on.
 
-- **Owner App** (`lib/main_owner.dart`) — Google OAuth restricted to `varchswagupta011@gmail.com`, local-photo visor catalog, 3-tap per-customer custom rates, ERPNext-style **Sales Invoice / Image Bill Maker** (PNG rendered on phone, auto-creates linked order, previous balance OFF by default), orders & dispatch, salaried staff management (`Cutting` / `Assembly` / `Both`), and unified **`+` / `−` General Ledgers**.
+- **Owner App** (`lib/main_owner.dart`) — Google OAuth restricted to `swatantra.gupta001@gmail.com`, local-photo visor catalog, 3-tap per-customer custom rates, ERPNext-style **Sales Invoice / Image Bill Maker** (PNG rendered on phone, auto-creates linked order, previous balance OFF by default), orders & dispatch, salaried staff management (`Cutting` / `Assembly` / `Both`), and unified **`+` / `−` General Ledgers**.
 - **Labor App** (`lib/main_labor.dart`) — Name + Password login, daily `Cutting` / `Assembly` production logs limited to predefined work scope, salary-based ledger (read-only). Zero access to customer orders, rates, or bills.
 - **Customer App** (`lib/main_customer.dart`) — Google OAuth login with one-time Name & Phone onboarding, clean `Visor Catalog`, order tracking, pre-dispatch change requests, ERPNext-style bills, and read-only own ledger.
 

@@ -5,7 +5,7 @@ import '../data/app_store.dart';
 import 'common_widgets.dart';
 
 /// Shared Google OAuth login screen for the OWNER app.
-/// Strictly restricted to [AppStore.adminEmail] (`varchswagupta011@gmail.com`).
+/// Strictly restricted to [AppStore.adminEmail] (`swatantra.gupta001@gmail.com`).
 class OwnerGoogleLoginScreen extends StatefulWidget {
   const OwnerGoogleLoginScreen({
     super.key,

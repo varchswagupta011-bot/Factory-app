@@ -26,7 +26,7 @@ In **Firebase Console → Project Settings → Your apps → Android app (`com.v
 - **Authentication → Settings → Authorized domains:** `localhost` is allowed automatically for web testing (`http://localhost:8090`).
 
 ## How Login Works Live
-- **Owner App (`visor-owner.apk`):** Google OAuth strictly restricted to **`varchswagupta011@gmail.com`**. Auto-creates `users/{uid}` on first sign-in.
+- **Owner App (`visor-owner.apk`):** Google OAuth strictly restricted to **`swatantra.gupta001@gmail.com`**. Auto-creates `users/{uid}` on first sign-in.
 - **Labor App (`visor-labor.apk`):** **Name + Password**. Owner adds workers inside the Owner App using a secondary `FirebaseApp` so the Owner stays signed in!
 - **Customer App (`visor-customer.apk`):** Google OAuth. Returning buyers go straight in; new buyers enter **Full Name / Shop Name** and **Mobile Number** once.
 - **One-Time Login:** Firebase Auth persists sessions automatically on Android, iOS, and Web until the user taps **Sign out**.

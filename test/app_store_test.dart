@@ -131,7 +131,7 @@ void main() {
       expect(updated.phone, '+91 99999 88888');
     });
 
-    test('Owner Google OAuth allows ONLY varchswagupta011@gmail.com', () {
+    test('Owner Google OAuth allows ONLY swatantra.gupta001@gmail.com', () {
       final store = AppStore(autoLoad: false);
       expect(store.ownerAuthenticated, false);
       expect(
@@ -141,7 +141,7 @@ void main() {
       expect(store.ownerAuthenticated, false);
 
       expect(
-        store.signInOwnerWithGoogle(email: 'varchswagupta011@gmail.com'),
+        store.signInOwnerWithGoogle(email: 'swatantra.gupta001@gmail.com'),
         isNull,
       );
       expect(store.ownerAuthenticated, true);

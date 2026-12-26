@@ -49,7 +49,7 @@ void main() {
     await tester.pumpWidget(wrap(const OwnerHomeScreen(), AppTheme.primary));
     await tester.pumpAndSettle();
     expect(find.text('Sign in with Google'), findsOneWidget);
-    expect(find.textContaining('varchswagupta011@gmail.com'), findsWidgets);
+    expect(find.textContaining('swatantra.gupta001@gmail.com'), findsWidgets);
 
     await tester.pumpWidget(
       wrap(const OwnerHomeScreen(skipAuthForTest: true), AppTheme.primary),
