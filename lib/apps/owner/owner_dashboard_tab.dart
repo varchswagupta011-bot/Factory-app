@@ -478,7 +478,16 @@ class OwnerDashboardTab extends StatelessWidget {
   }) {
     final nameCtrl = TextEditingController(text: existing?.name ?? '');
     final skuCtrl = TextEditingController(text: existing?.sku ?? '');
-    final categoryCtrl = TextEditingController(text: existing?.category ?? 'Standard');
+    final categoryOptions = <String>[
+      ...VisorProduct.categories,
+      if (existing != null &&
+          existing.category.trim().isNotEmpty &&
+          !VisorProduct.categories.contains(existing.category))
+        existing.category,
+    ];
+    String selectedCategory = existing?.category.trim().isNotEmpty == true
+        ? existing!.category
+        : VisorProduct.categories.first;
     final rateCtrl = TextEditingController(
       text: existing == null ? '' : existing.defaultRate.toStringAsFixed(0),
     );
@@ -575,12 +584,28 @@ class OwnerDashboardTab extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                 ],
-                TextField(
-                  controller: categoryCtrl,
+                DropdownButtonFormField<String>(
+                  initialValue: selectedCategory,
+                  isExpanded: true,
                   decoration: const InputDecoration(
-                    labelText: 'Category',
-                    hintText: 'Standard / Tinted / Premium / Mirror',
+                    labelText: 'Product Category',
+                    prefixIcon: Icon(Icons.category_outlined, size: 18),
                   ),
+                  items: categoryOptions.map((cat) {
+                    final desc = VisorProduct.categoryDescriptions[cat];
+                    return DropdownMenuItem<String>(
+                      value: cat,
+                      child: Text(
+                        desc == null ? cat : '$cat ($desc)',
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    );
+                  }).toList(),
+                  onChanged: (v) {
+                    if (v != null) {
+                      setDialogState(() => selectedCategory = v);
+                    }
+                  },
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -632,7 +657,7 @@ class OwnerDashboardTab extends StatelessWidget {
                   store.addProduct(
                     name: name,
                     sku: skuCtrl.text,
-                    category: categoryCtrl.text,
+                    category: selectedCategory,
                     defaultRate: rate,
                     stockQty: stock,
                     description: descCtrl.text,
@@ -642,7 +667,7 @@ class OwnerDashboardTab extends StatelessWidget {
                   store.updateProduct(
                     productId: existing.id,
                     name: name,
-                    category: categoryCtrl.text,
+                    category: selectedCategory,
                     defaultRate: rate,
                     stockQty: stock,
                     description: descCtrl.text,

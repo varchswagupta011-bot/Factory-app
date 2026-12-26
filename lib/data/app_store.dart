@@ -649,9 +649,11 @@ class AppStore extends ChangeNotifier {
   List<VisorProduct> get products => List.unmodifiable(_products);
 
   List<String> get productCategories {
-    final set = <String>{'All'};
+    final set = <String>{'All', ...VisorProduct.categories};
     for (final p in _products) {
-      set.add(p.category);
+      if (p.category.trim().isNotEmpty) {
+        set.add(p.category);
+      }
     }
     return set.toList();
   }
@@ -777,7 +779,7 @@ class AppStore extends ChangeNotifier {
       sku: sku.trim().isEmpty
           ? 'VSR-${_idSeq.toString().padLeft(3, '0')}'
           : sku.trim().toUpperCase(),
-      category: category.trim().isEmpty ? 'Standard' : category.trim(),
+      category: category.trim().isEmpty ? 'Local Visor' : category.trim(),
       unit: 'pcs',
       defaultRate: defaultRate,
       stockQty: stockQty,
@@ -1306,18 +1308,18 @@ class AppStore extends ChangeNotifier {
         id: 'p_clear',
         name: 'Clear Visor (Standard)',
         sku: 'VSR-CLR-01',
-        category: 'Standard',
+        category: 'Local Visor',
         unit: 'pcs',
         defaultRate: 45,
         stockQty: 620,
-        description: 'Scratch-resistant crystal clear polycarbonate shield.',
+        description: 'Scratch-resistant crystal clear local visor shield.',
         colorHex: 0xFF64748B,
       ),
       const VisorProduct(
         id: 'p_smoke',
         name: 'Smoke Tinted Visor',
         sku: 'VSR-SMK-02',
-        category: 'Tinted',
+        category: 'Local Visor',
         unit: 'pcs',
         defaultRate: 58,
         stockQty: 240,
@@ -1328,23 +1330,23 @@ class AppStore extends ChangeNotifier {
         id: 'p_antifog',
         name: 'Anti-Fog Coated Visor',
         sku: 'VSR-AFG-03',
-        category: 'Premium',
+        category: 'PC Visor',
         unit: 'pcs',
         defaultRate: 72,
         stockQty: 80,
         lowStockThreshold: 120,
-        description: 'Dual-coat anti-fog film for monsoon & winter rides.',
+        description: 'Polycarbonate visor with anti-fog film for monsoon rides.',
         colorHex: 0xFF0284C7,
       ),
       const VisorProduct(
         id: 'p_rainbow',
         name: 'Rainbow Mirror Visor',
         sku: 'VSR-RNB-04',
-        category: 'Mirror',
+        category: 'PC Visor',
         unit: 'pcs',
         defaultRate: 95,
         stockQty: 150,
-        description: 'Iridescent UV400 mirror finish visor.',
+        description: 'Polycarbonate UV400 iridescent mirror visor.',
         colorHex: 0xFF7C3AED,
       ),
     ]);

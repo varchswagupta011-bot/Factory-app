@@ -117,8 +117,10 @@ class _IllustratedVisor extends StatelessWidget {
       child: CustomPaint(
         painter: _VisorShieldPainter(
           tint: tint,
-          isMirror: product.category.toLowerCase().contains('mirror'),
-          isClear: product.category.toLowerCase().contains('standard') ||
+          isMirror: product.category.toLowerCase().contains('mirror') ||
+              product.name.toLowerCase().contains('mirror'),
+          isClear: product.category.toLowerCase().contains('local') ||
+              product.category.toLowerCase().contains('standard') ||
               product.name.toLowerCase().contains('clear'),
         ),
         child: Align(

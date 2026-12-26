@@ -122,6 +122,24 @@ class AppUser {
 }
 
 class VisorProduct {
+  /// Standard product categories for Vishnu Enterprises.
+  static const List<String> categories = [
+    'Local Visor',
+    'PC Visor',
+    'Fitting',
+    'Nut',
+    'Tikli',
+  ];
+
+  /// Short explanations shown in the Owner Add/Edit Product category picker.
+  static const Map<String, String> categoryDescriptions = {
+    'Local Visor': 'Local visor',
+    'PC Visor': 'Polycarbonate visor',
+    'Fitting': 'Internal helmet foam',
+    'Nut': 'Helmet nuts & bolts',
+    'Tikli': 'Visor holder',
+  };
+
   const VisorProduct({
     required this.id,
     required this.name,
@@ -196,7 +214,7 @@ class VisorProduct {
         id: map['id'] as String,
         name: map['name'] as String,
         sku: (map['sku'] ?? '') as String,
-        category: (map['category'] ?? 'Standard') as String,
+        category: (map['category'] ?? 'Local Visor') as String,
         unit: (map['unit'] ?? 'pcs') as String,
         defaultRate: ((map['defaultRate'] ?? 0) as num).toDouble(),
         stockQty: ((map['stockQty'] ?? 0) as num).toInt(),

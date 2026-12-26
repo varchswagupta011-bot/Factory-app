@@ -188,7 +188,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               const SectionHeader(title: 'Visor Catalog'),
               TextField(
                 decoration: const InputDecoration(
-                  hintText: 'Search visor model, SKU, or category...',
+                  hintText: 'Search product name, SKU, or category...',
                   prefixIcon: Icon(Icons.search_rounded, size: 20),
                 ),
                 onChanged: (v) => setState(() => _search = v),

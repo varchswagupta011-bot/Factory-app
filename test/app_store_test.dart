@@ -12,12 +12,16 @@ void main() {
       final added = store.addProduct(
         name: 'Blue Iridium Visor',
         sku: 'VSR-BLU-05',
-        category: 'Mirror',
+        category: 'PC Visor',
         defaultRate: 110,
         stockQty: 90,
       );
       expect(store.products.any((p) => p.id == added.id), true);
       expect(store.rateForCustomer('cust_amit', added.id), 110);
+      expect(
+        store.productCategories,
+        containsAll(['All', 'Local Visor', 'PC Visor', 'Fitting', 'Nut', 'Tikli']),
+      );
     });
 
     test('previous balance is NOT added to bill unless Owner explicitly enables it', () {

@@ -195,7 +195,7 @@ class _AddOrderSheetState extends State<_AddOrderSheet> {
                 label: 'Search & Pick Product',
                 items: store.products,
                 value: _pickedProduct,
-                searchHint: 'Search visor name, SKU, or category...',
+                searchHint: 'Search product name, SKU, or category...',
                 prefixIcon: Icons.shield_outlined,
                 itemTitle: (p) => p.name,
                 itemSubtitle: (p) {
