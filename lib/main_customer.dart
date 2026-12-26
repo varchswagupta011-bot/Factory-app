@@ -26,7 +26,7 @@ Future<void> main() async {
     ChangeNotifierProvider(
       create: (_) => AppStore(),
       child: MaterialApp(
-        title: 'Visor Factory — Customer',
+        title: 'Vishnu Enterprises — Customer',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.build(AppTheme.customerBrand),
         builder: (context, child) => MobileAppShell(child: child ?? const SizedBox()),

@@ -192,7 +192,7 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Visor Factory works online only so your orders, bills, ledgers, and updates stay live and accurate.',
+                      'Vishnu Enterprises works online only so your orders, bills, ledgers, and updates stay live and accurate.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,

@@ -176,7 +176,7 @@ class UpdateService {
       if (!online) {
         return const GateCheckResult(
           status: GateCheckStatus.offline,
-          message: 'Internet is required to use Visor Factory.',
+          message: 'Internet is required to use Vishnu Enterprises.',
         );
       }
       return const GateCheckResult(status: GateCheckStatus.onlineUpToDate);

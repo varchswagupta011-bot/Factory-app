@@ -55,7 +55,7 @@ jobs:
           echo "version=$BASE_VERSION" >> "$GITHUB_OUTPUT"
           echo "build=$BUILD_NUM" >> "$GITHUB_OUTPUT"
           echo "tag=v${BASE_VERSION}+${BUILD_NUM}" >> "$GITHUB_OUTPUT"
-          echo "Building Visor Factory v${BASE_VERSION} (Build ${BUILD_NUM})"
+          echo "Building Vishnu Enterprises v${BASE_VERSION} (Build ${BUILD_NUM})"
 
       - name: Build Owner APK
         run: |
@@ -117,6 +117,6 @@ jobs:
             release_out/visor-labor.apk \
             release_out/visor-customer.apk \
             release_out/version.json \
-            --title "Visor Factory $TAG" \
+            --title "Vishnu Enterprises $TAG" \
             --notes "Auto-built APKs for Owner, Labor, and Customer apps. Installed phones will detect Build ${{ steps.ver.outputs.build }} automatically on next open or resume." \
             --latest

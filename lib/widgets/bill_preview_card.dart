@@ -15,7 +15,7 @@ class BillPreviewCard extends StatelessWidget {
   const BillPreviewCard({
     super.key,
     required this.bill,
-    this.factoryName = 'Visor Factory',
+    this.factoryName = 'Vishnu Enterprises',
     this.factoryAddress = 'Industrial Area · Mfg. Unit',
     this.factoryPhone = '+91 98100 00001',
     this.boundaryKey,
@@ -572,7 +572,7 @@ Future<void> shareBillAsPng({
           mimeType: 'image/png',
         ),
       ],
-      text: 'Visor Factory Bill: $billNumber',
+      text: 'Vishnu Enterprises Bill: $billNumber',
     );
   } catch (e) {
     if (context.mounted) {

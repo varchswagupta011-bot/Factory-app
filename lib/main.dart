@@ -29,7 +29,7 @@ Future<void> main() async {
     ChangeNotifierProvider(
       create: (_) => AppStore(),
       child: MaterialApp(
-        title: 'Visor Factory Suite',
+        title: 'Vishnu Enterprises',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.build(AppTheme.primary),
         builder: (context, child) => MobileAppShell(child: child ?? const SizedBox()),
@@ -104,7 +104,7 @@ class RoleLauncherScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   const Text(
-                    'Visor Factory',
+                    'Vishnu Enterprises',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 26,

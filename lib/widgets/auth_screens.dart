@@ -74,7 +74,7 @@ class _OwnerGoogleLoginScreenState extends State<OwnerGoogleLoginScreen> {
                       color: Colors.white, size: 34),
                   SizedBox(height: 12),
                   Text(
-                    'Visor Factory — Owner Portal',
+                    'Vishnu Enterprises — Owner Portal',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -247,7 +247,7 @@ class _LaborPasswordLoginScreenState extends State<LaborPasswordLoginScreen> {
                   Icon(Icons.engineering_rounded, color: Colors.white, size: 34),
                   SizedBox(height: 12),
                   Text(
-                    'Visor Factory — Worker App',
+                    'Vishnu Enterprises — Worker App',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -443,7 +443,7 @@ class _CustomerGoogleLoginScreenState extends State<CustomerGoogleLoginScreen> {
                   Icon(Icons.shield_outlined, color: Colors.white, size: 34),
                   SizedBox(height: 12),
                   Text(
-                    'Visor Factory Buyer Portal',
+                    'Vishnu Enterprises Buyer Portal',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,

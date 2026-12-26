@@ -41,7 +41,7 @@ class MainActivity : FlutterActivity() {
                                 startActivity(permIntent)
                                 result.error(
                                     "PERMISSION_REQUIRED",
-                                    "Allow 'Install unknown apps' for Visor Factory, then tap Install again.",
+                                    "Allow 'Install unknown apps' for Vishnu Enterprises, then tap Install again.",
                                     null
                                 )
                                 return@setMethodCallHandler
