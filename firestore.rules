@@ -20,10 +20,9 @@ service cloud.firestore {
     }
 
     function isOwner() {
-      return isSignedIn() && (
-        (request.auth.token.email == 'swatantra.gupta001@gmail.com' && request.auth.token.email_verified == true)
-        || (currentUserDoc().role == 'owner' && currentUserDoc().active == true)
-      );
+      return isSignedIn()
+        && request.auth.token.email == 'swatantra.gupta001@gmail.com'
+        && request.auth.token.email_verified == true;
     }
 
     function isLabor() {
