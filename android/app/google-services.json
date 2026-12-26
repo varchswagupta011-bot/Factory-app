@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "403678077703-508uuh9subie9rod6297470vlocmdhf7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.visorfactory.visor_factory_app",
+            "certificate_hash": "4cdcaadb60b842054fcfe8e91628a0024766b25b"
+          }
+        },
+        {
           "client_id": "403678077703-6brma6rh96v53tokokcd8kib95mokah0.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -29,6 +37,13 @@
             {
               "client_id": "403678077703-6brma6rh96v53tokokcd8kib95mokah0.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "403678077703-dp4rmid07avgnl2qfj5qis7hl6s2amc7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.visorfactory.visorFactoryApp"
+              }
             }
           ]
         }
