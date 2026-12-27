@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_strings.dart';
 import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../data/app_store.dart';
@@ -20,6 +21,7 @@ class OwnerDashboardTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = context.watch<AppStore>();
+    final s = AppStrings.of(context);
     final pendingWork = store.pendingWorkEntries.length;
     final pendingChanges = store.pendingChangeRequests.length;
     final lowStock = store.lowStockProducts;
@@ -41,7 +43,7 @@ class OwnerDashboardTab extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "TODAY'S OUTPUT (ASSEMBLY & CUTTING)",
+                      s.todaysOutput,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.68),
                         fontSize: 10,
@@ -111,13 +113,13 @@ class OwnerDashboardTab extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Customer Rates',
-                      style: TextStyle(
+                      s.customerRates,
+                      style: const TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         color: AppTheme.ink,
@@ -148,7 +150,7 @@ class OwnerDashboardTab extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () => _showAddLaborDialog(context, store),
                 icon: const Icon(Icons.engineering_outlined, size: 18),
-                label: const Text('Add Labor', overflow: TextOverflow.ellipsis),
+                label: Text(s.addLabor, overflow: TextOverflow.ellipsis),
               ),
             ),
             const SizedBox(width: 10),
@@ -156,7 +158,7 @@ class OwnerDashboardTab extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () => _showAddCustomerDialog(context, store),
                 icon: const Icon(Icons.person_add_outlined, size: 18),
-                label: const Text('Add Customer', overflow: TextOverflow.ellipsis),
+                label: Text(s.addCustomer, overflow: TextOverflow.ellipsis),
               ),
             ),
           ],
@@ -168,20 +170,20 @@ class OwnerDashboardTab extends StatelessWidget {
             children: [
               _QuickActionPill(
                 icon: Icons.receipt_long_rounded,
-                label: 'New Bill',
+                label: s.tabBills,
                 primary: true,
                 onTap: () => onNavigateTab(2),
               ),
               const SizedBox(width: 8),
               _QuickActionPill(
                 icon: Icons.add_box_outlined,
-                label: 'Add Product',
+                label: s.addProduct,
                 onTap: () => _showProductDialog(context, store),
               ),
               const SizedBox(width: 8),
               _QuickActionPill(
                 icon: Icons.add_shopping_cart_rounded,
-                label: 'Orders',
+                label: s.tabOrders,
                 onTap: () => onNavigateTab(1),
               ),
               const SizedBox(width: 8),

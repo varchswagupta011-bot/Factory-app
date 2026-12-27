@@ -1,6 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_strings.dart';
 import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../data/app_store.dart';
@@ -8,6 +9,7 @@ import '../../models/models.dart';
 import '../../widgets/auth_screens.dart';
 import '../../widgets/bill_preview_card.dart';
 import '../../widgets/common_widgets.dart';
+import '../../widgets/language_picker.dart';
 import '../../widgets/visor_product_image.dart';
 
 /// Customer App:
@@ -97,6 +99,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       _buildBillsAndLedgerTab(context, bills, summary, ledgerRows),
     ];
 
+    final s = AppStrings.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -114,9 +117,10 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           ],
         ),
         actions: [
+          const LanguageCornerButton(),
           if (!widget.skipAuthForTest)
             IconButton(
-              tooltip: 'Sign out',
+              tooltip: s.signOut,
               icon: const Icon(Icons.logout_rounded, size: 20),
               onPressed: () => store.signOutCustomer(),
             ),
@@ -126,21 +130,21 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
       bottomNavigationBar: AppBottomNav(
         selectedIndex: _index,
         onSelected: (i) => setState(() => _index = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
-            selectedIcon: Icon(Icons.storefront_rounded),
-            label: 'Catalog',
+            icon: const Icon(Icons.storefront_outlined),
+            selectedIcon: const Icon(Icons.storefront_rounded),
+            label: s.tabCatalog,
           ),
           NavigationDestination(
-            icon: Icon(Icons.local_shipping_outlined),
-            selectedIcon: Icon(Icons.local_shipping_rounded),
-            label: 'My Orders',
+            icon: const Icon(Icons.local_shipping_outlined),
+            selectedIcon: const Icon(Icons.local_shipping_rounded),
+            label: s.tabMyOrders,
           ),
           NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long_rounded),
-            label: 'Bills',
+            icon: const Icon(Icons.receipt_long_outlined),
+            selectedIcon: const Icon(Icons.receipt_long_rounded),
+            label: s.tabBills,
           ),
         ],
       ),
@@ -148,6 +152,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   }
 
   Widget _buildCatalogTab(BuildContext context, AppStore store, AppUser customer) {
+    final s = AppStrings.of(context);
     final categories = store.productCategories;
     final q = _search.trim().toLowerCase();
     final visibleProducts = store.products.where((p) {
@@ -185,11 +190,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
             children: [
-              const SectionHeader(title: 'Visor Catalog'),
+              SectionHeader(title: s.visorCatalog),
               TextField(
-                decoration: const InputDecoration(
-                  hintText: 'Search product name, SKU, or category...',
-                  prefixIcon: Icon(Icons.search_rounded, size: 20),
+                decoration: InputDecoration(
+                  hintText: s.searchProductHint,
+                  prefixIcon: const Icon(Icons.search_rounded, size: 20),
                 ),
                 onChanged: (v) => setState(() => _search = v),
               ),

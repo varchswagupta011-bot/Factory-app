@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_strings.dart';
 import '../../core/formatters.dart';
 import '../../core/theme.dart';
 import '../../data/app_store.dart';
 import '../../models/models.dart';
 import '../../widgets/auth_screens.dart';
 import '../../widgets/common_widgets.dart';
+import '../../widgets/language_picker.dart';
 
 /// Salary-based Labor App.
 /// - One-time Name + Password login (stays signed in across launches).
@@ -74,6 +76,7 @@ class _LaborHomeScreenState extends State<LaborHomeScreen> {
       _buildMyLedgerTab(worker, summary, rows),
     ];
 
+    final s = AppStrings.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -81,7 +84,7 @@ class _LaborHomeScreenState extends State<LaborHomeScreen> {
           children: [
             Text(worker.name),
             Text(
-              'Salaried Staff · ${formatInr(worker.monthlySalary)} / month',
+              '${s.salariedStaff} · ${formatInr(worker.monthlySalary)} / month',
               style: const TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w500,
@@ -91,9 +94,10 @@ class _LaborHomeScreenState extends State<LaborHomeScreen> {
           ],
         ),
         actions: [
+          const LanguageCornerButton(),
           if (!widget.skipAuthForTest)
             IconButton(
-              tooltip: 'Sign out',
+              tooltip: s.signOut,
               icon: const Icon(Icons.logout_rounded, size: 20),
               onPressed: () => store.signOutLabor(),
             ),
@@ -103,21 +107,21 @@ class _LaborHomeScreenState extends State<LaborHomeScreen> {
       bottomNavigationBar: AppBottomNav(
         selectedIndex: _index,
         onSelected: (i) => setState(() => _index = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.add_task_outlined),
-            selectedIcon: Icon(Icons.add_task_rounded),
-            label: 'Log Work',
+            icon: const Icon(Icons.add_task_outlined),
+            selectedIcon: const Icon(Icons.add_task_rounded),
+            label: s.tabLogWork,
           ),
           NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history_rounded),
-            label: 'History',
+            icon: const Icon(Icons.history_outlined),
+            selectedIcon: const Icon(Icons.history_rounded),
+            label: s.tabHistory,
           ),
           NavigationDestination(
-            icon: Icon(Icons.account_balance_wallet_outlined),
-            selectedIcon: Icon(Icons.account_balance_wallet_rounded),
-            label: 'My Ledger',
+            icon: const Icon(Icons.account_balance_wallet_outlined),
+            selectedIcon: const Icon(Icons.account_balance_wallet_rounded),
+            label: s.tabMyLedger,
           ),
         ],
       ),

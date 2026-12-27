@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/app_strings.dart';
 import '../models/models.dart';
 import '../services/firestore_service.dart';
 
@@ -19,6 +20,7 @@ class AppStore extends ChangeNotifier {
     if (isLiveFirebase) {
       isRestoringSession = autoLoad;
       if (autoLoad) {
+        _loadLanguagePref();
         _restoreLiveSession();
       }
     } else {
@@ -31,6 +33,35 @@ class AppStore extends ChangeNotifier {
 
   static const String adminEmail = 'swatantra.gupta001@gmail.com';
   static const String _storageKey = 'visor_factory_store_v5';
+  static const String _langPrefKey = 'vishnu_app_language_code';
+
+  AppLanguage _language = AppLanguage.en;
+  AppLanguage get language => _language;
+
+  Future<void> _loadLanguagePref() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getString(_langPrefKey);
+      if (saved != null && saved.isNotEmpty) {
+        _language = AppLanguage.fromCode(saved);
+        notifyListeners();
+      }
+    } catch (_) {
+      // Ignore in headless unit tests.
+    }
+  }
+
+  Future<void> setLanguage(AppLanguage lang) async {
+    if (_language == lang) return;
+    _language = lang;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_langPrefKey, lang.code);
+    } catch (_) {
+      // Ignore in headless unit tests.
+    }
+  }
 
   bool get isLiveFirebase => FirestoreService.instance.isReady;
   bool isRestoringSession = false;
@@ -296,6 +327,10 @@ class AppStore extends ChangeNotifier {
   Future<void> loadFromDisk() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      final savedLang = prefs.getString(_langPrefKey);
+      if (savedLang != null && savedLang.isNotEmpty) {
+        _language = AppLanguage.fromCode(savedLang);
+      }
       final raw = prefs.getString(_storageKey);
       if (raw != null && raw.isNotEmpty) {
         final data = jsonDecode(raw) as Map<String, dynamic>;

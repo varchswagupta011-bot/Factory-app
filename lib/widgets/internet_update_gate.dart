@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../core/app_strings.dart';
 import '../core/theme.dart';
 import '../services/firestore_service.dart';
 import '../services/update_service.dart';
 import 'common_widgets.dart';
+import 'language_picker.dart';
 
 /// Wraps every Visor Factory app to strictly enforce:
 /// 1. **Internet-only access** (blocks usage immediately if offline).
@@ -129,20 +131,21 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
   @override
   Widget build(BuildContext context) {
     if (!_enabled) return widget.child;
+    final s = AppStrings.of(context);
 
     if (_initialChecking) {
-      return const Scaffold(
+      return Scaffold(
         body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 16),
+                const CircularProgressIndicator(),
+                const SizedBox(height: 16),
                 Text(
-                  'Checking internet & updates...',
-                  style: TextStyle(
+                  s.checkingInternet,
+                  style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppTheme.inkSecondary,
                   ),
@@ -156,6 +159,7 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
 
     if (_status == GateCheckStatus.offline) {
       return Scaffold(
+        appBar: AppBar(actions: const [LanguageCornerButton()]),
         body: SafeArea(
           child: Center(
             child: Padding(
@@ -181,20 +185,20 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Internet Connection Required',
+                    Text(
+                      s.internetRequired,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w800,
                         color: AppTheme.ink,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'Vishnu Enterprises works online only so your orders, bills, ledgers, and updates stay live and accurate.',
+                    Text(
+                      s.internetRequiredSub,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 13,
                         color: AppTheme.inkSecondary,
                         height: 1.4,
@@ -204,7 +208,7 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
                     FilledButton.icon(
                       onPressed: () => _runCheck(isBackground: false),
                       icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: const Text('Retry Connection'),
+                      label: Text(s.retryConnection),
                     ),
                   ],
                 ),
@@ -218,6 +222,7 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
     if (_status == GateCheckStatus.updateRequired && _manifest != null) {
       final m = _manifest!;
       return Scaffold(
+        appBar: AppBar(actions: const [LanguageCornerButton()]),
         body: SafeArea(
           child: Center(
             child: Padding(
@@ -243,10 +248,10 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Update Available',
+                    Text(
+                      s.updateAvailable,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: AppTheme.ink,
@@ -333,7 +338,7 @@ class _InternetAndUpdateGateState extends State<InternetAndUpdateGate>
                             ? 'Refresh Browser to Update'
                             : (_downloading
                                 ? 'Updating...'
-                                : 'Download & Install Update'),
+                                : s.downloadInstall),
                       ),
                     ),
                   ],

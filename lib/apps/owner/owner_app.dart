@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_strings.dart';
 import '../../data/app_store.dart';
 import '../../widgets/auth_screens.dart';
 import '../../widgets/common_widgets.dart';
+import '../../widgets/language_picker.dart';
 import 'owner_bills_tab.dart';
 import 'owner_dashboard_tab.dart';
 import 'owner_labor_tab.dart';
@@ -41,12 +43,13 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
       );
     }
 
+    final s = AppStrings.of(context);
     final titles = [
-      'Owner Dashboard',
-      'Orders & Dispatch',
-      'Image Bill Maker',
-      'Labor & Approvals',
-      'Ledgers & Rates',
+      s.ownerDashboard,
+      s.ordersAndDispatch,
+      s.imageBillMaker,
+      s.laborAndApprovals,
+      s.ledgersAndRates,
     ];
 
     final tabs = [
@@ -61,9 +64,10 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
       appBar: AppBar(
         title: Text(titles[_index]),
         actions: [
+          const LanguageCornerButton(),
           if (!widget.skipAuthForTest)
             IconButton(
-              tooltip: 'Sign out',
+              tooltip: s.signOut,
               icon: const Icon(Icons.logout_rounded, size: 20),
               onPressed: () => store.signOutOwner(),
             ),
@@ -73,31 +77,31 @@ class _OwnerHomeScreenState extends State<OwnerHomeScreen> {
       bottomNavigationBar: AppBottomNav(
         selectedIndex: _index,
         onSelected: (i) => setState(() => _index = i),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.grid_view_outlined),
-            selectedIcon: Icon(Icons.grid_view_rounded),
-            label: 'Home',
+            icon: const Icon(Icons.grid_view_outlined),
+            selectedIcon: const Icon(Icons.grid_view_rounded),
+            label: s.tabHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.local_shipping_outlined),
-            selectedIcon: Icon(Icons.local_shipping_rounded),
-            label: 'Orders',
+            icon: const Icon(Icons.local_shipping_outlined),
+            selectedIcon: const Icon(Icons.local_shipping_rounded),
+            label: s.tabOrders,
           ),
           NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            selectedIcon: Icon(Icons.receipt_long_rounded),
-            label: 'Bills',
+            icon: const Icon(Icons.receipt_long_outlined),
+            selectedIcon: const Icon(Icons.receipt_long_rounded),
+            label: s.tabBills,
           ),
           NavigationDestination(
-            icon: Icon(Icons.engineering_outlined),
-            selectedIcon: Icon(Icons.engineering_rounded),
-            label: 'Labor',
+            icon: const Icon(Icons.engineering_outlined),
+            selectedIcon: const Icon(Icons.engineering_rounded),
+            label: s.tabLabor,
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Ledgers',
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: s.tabLedgers,
           ),
         ],
       ),

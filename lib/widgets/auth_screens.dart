@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../core/app_strings.dart';
 import '../core/theme.dart';
 import '../data/app_store.dart';
 import 'common_widgets.dart';
+import 'language_picker.dart';
 
 /// Shared Google OAuth login screen for the OWNER app.
 /// Strictly restricted to [AppStore.adminEmail] (`swatantra.gupta001@gmail.com`).
@@ -53,13 +55,18 @@ class _OwnerGoogleLoginScreenState extends State<OwnerGoogleLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Owner Sign In')),
+      appBar: AppBar(
+        title: Text(s.ownerSignIn),
+        actions: const [LanguageCornerButton()],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const SizedBox(height: 12),
+            const InlineLanguageSelector(),
+            const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -67,25 +74,25 @@ class _OwnerGoogleLoginScreenState extends State<OwnerGoogleLoginScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppTheme.primaryDark),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.admin_panel_settings_rounded,
+                  const Icon(Icons.admin_panel_settings_rounded,
                       color: Colors.white, size: 34),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   Text(
-                    'Vishnu Enterprises — Owner Portal',
-                    style: TextStyle(
+                    s.ownerPortalTitle,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    'One-time Google sign-in restricted to authorized admin email.',
-                    style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                    s.ownerLoginSub,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12.5),
                   ),
                 ],
               ),
@@ -159,7 +166,7 @@ class _OwnerGoogleLoginScreenState extends State<OwnerGoogleLoginScreen> {
                             size: 28,
                             color: Color(0xFFEA4335),
                           ),
-                    label: Text(_busy ? 'Signing in...' : 'Sign in with Google'),
+                    label: Text(_busy ? s.signingIn : s.signInWithGoogle),
                   ),
                   const SizedBox(height: 8),
                   const Text(
@@ -228,37 +235,42 @@ class _LaborPasswordLoginScreenState extends State<LaborPasswordLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Worker Sign In')),
+      appBar: AppBar(
+        title: Text(s.workerSignIn),
+        actions: const [LanguageCornerButton()],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const SizedBox(height: 12),
+            const InlineLanguageSelector(),
+            const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: AppTheme.laborDark,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.engineering_rounded, color: Colors.white, size: 34),
-                  SizedBox(height: 12),
+                  const Icon(Icons.engineering_rounded, color: Colors.white, size: 34),
+                  const SizedBox(height: 12),
                   Text(
-                    'Vishnu Enterprises — Worker App',
-                    style: TextStyle(
+                    s.workerPortalTitle,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    'Login once with your name and password given by the Owner.',
-                    style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                    s.workerLoginSub,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12.5),
                   ),
                 ],
               ),
@@ -271,10 +283,10 @@ class _LaborPasswordLoginScreenState extends State<LaborPasswordLoginScreen> {
                 children: [
                   TextField(
                     controller: _nameCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Worker Name',
+                    decoration: InputDecoration(
+                      labelText: s.workerName,
                       hintText: 'e.g., Ramesh Kumar',
-                      prefixIcon: Icon(Icons.person_outline_rounded, size: 19),
+                      prefixIcon: const Icon(Icons.person_outline_rounded, size: 19),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -282,7 +294,7 @@ class _LaborPasswordLoginScreenState extends State<LaborPasswordLoginScreen> {
                     controller: _passCtrl,
                     obscureText: _obscure,
                     decoration: InputDecoration(
-                      labelText: 'Password',
+                      labelText: s.password,
                       prefixIcon: const Icon(Icons.lock_outline_rounded, size: 19),
                       suffixIcon: IconButton(
                         tooltip: _obscure ? 'Show password' : 'Hide password',
@@ -328,7 +340,7 @@ class _LaborPasswordLoginScreenState extends State<LaborPasswordLoginScreen> {
                             ),
                           )
                         : const Icon(Icons.login_rounded, size: 18),
-                    label: Text(_busy ? 'Signing in...' : 'Sign In'),
+                    label: Text(_busy ? s.signingIn : s.signIn),
                   ),
                   if (widget.onLiveSignIn == null) ...[
                     const SizedBox(height: 12),
@@ -423,13 +435,18 @@ class _CustomerGoogleLoginScreenState extends State<CustomerGoogleLoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Customer Sign In')),
+      appBar: AppBar(
+        title: Text(s.customerSignIn),
+        actions: const [LanguageCornerButton()],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const SizedBox(height: 12),
+            const InlineLanguageSelector(),
+            const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
@@ -437,24 +454,24 @@ class _CustomerGoogleLoginScreenState extends State<CustomerGoogleLoginScreen> {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppTheme.primaryDark),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.shield_outlined, color: Colors.white, size: 34),
-                  SizedBox(height: 12),
+                  const Icon(Icons.shield_outlined, color: Colors.white, size: 34),
+                  const SizedBox(height: 12),
                   Text(
-                    'Vishnu Enterprises Buyer Portal',
-                    style: TextStyle(
+                    s.customerPortalTitle,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    'One-time Google sign-in. Returning buyers go straight to their account; new buyers enter Name & Phone once.',
-                    style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                    s.customerLoginSub,
+                    style: const TextStyle(color: Colors.white70, fontSize: 12.5),
                   ),
                 ],
               ),
@@ -520,7 +537,7 @@ class _CustomerGoogleLoginScreenState extends State<CustomerGoogleLoginScreen> {
                             size: 28,
                             color: Color(0xFFEA4335),
                           ),
-                    label: Text(_busy ? 'Signing in...' : 'Sign in with Google'),
+                    label: Text(_busy ? s.signingIn : s.signInWithGoogle),
                   ),
                   if (widget.onLiveGoogleSignIn == null) ...[
                     const SizedBox(height: 12),
@@ -587,8 +604,12 @@ class _CustomerProfileSetupScreenState
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Complete Your Profile')),
+      appBar: AppBar(
+        title: Text(s.completeProfile),
+        actions: const [LanguageCornerButton()],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -598,9 +619,9 @@ class _CustomerProfileSetupScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
-                    'One-time Setup',
-                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+                  Text(
+                    s.oneTimeSetup,
+                    style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -614,19 +635,19 @@ class _CustomerProfileSetupScreenState
                   const SizedBox(height: 16),
                   TextField(
                     controller: _nameCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Full Name / Shop Name',
-                      prefixIcon: Icon(Icons.storefront_outlined, size: 19),
+                    decoration: InputDecoration(
+                      labelText: s.fullNameShop,
+                      prefixIcon: const Icon(Icons.storefront_outlined, size: 19),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _phoneCtrl,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      labelText: 'Mobile Number',
+                    decoration: InputDecoration(
+                      labelText: s.mobileNumber,
                       hintText: '+91 98XXXXXXXX',
-                      prefixIcon: Icon(Icons.phone_outlined, size: 19),
+                      prefixIcon: const Icon(Icons.phone_outlined, size: 19),
                     ),
                   ),
                   const SizedBox(height: 18),
@@ -648,7 +669,7 @@ class _CustomerProfileSetupScreenState
                       widget.onSave(name, phone);
                     },
                     icon: const Icon(Icons.arrow_forward_rounded),
-                    label: const Text('Save & Open Catalog'),
+                    label: Text(s.saveOpenCatalog),
                   ),
                 ],
               ),

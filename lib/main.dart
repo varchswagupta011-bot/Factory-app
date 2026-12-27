@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'apps/customer/customer_app.dart';
 import 'apps/labor/labor_app.dart';
 import 'apps/owner/owner_app.dart';
+import 'core/app_strings.dart';
 import 'core/theme.dart';
 import 'data/app_store.dart';
 import 'firebase_options.dart';
@@ -12,6 +13,7 @@ import 'services/firestore_service.dart';
 import 'services/update_service.dart';
 import 'widgets/common_widgets.dart';
 import 'widgets/internet_update_gate.dart';
+import 'widgets/language_picker.dart';
 
 /// Unified suite launcher so you can open Owner, Labor, or Customer workspaces
 /// sharing live Firebase Firestore data (or local demo data in unit tests).
@@ -47,10 +49,15 @@ class RoleLauncherScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Vishnu Enterprises'),
+        actions: const [LanguageCornerButton()],
+      ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
             Container(
               padding: const EdgeInsets.all(20),
@@ -125,9 +132,9 @@ class RoleLauncherScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 22),
-            const SectionHeader(title: 'Select App Workspace'),
+            SectionHeader(title: s.selectWorkspace),
             _AppTile(
-              title: 'Owner App',
+              title: s.ownerApp,
               tag: 'ADMIN',
               subtitle: 'Products, Orders, ERPNext Invoices, Salary Staff & Ledgers',
               icon: Icons.admin_panel_settings_rounded,
